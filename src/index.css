@@ -1,68 +1,48 @@
-:root {
-  font-family: system-ui, Avenir, Helvetica, Arial, sans-serif;
-  line-height: 1.5;
-  font-weight: 400;
+@import "tailwindcss";
 
-  color-scheme: light dark;
-  color: rgba(255, 255, 255, 0.87);
-  background-color: #242424;
+@theme {
+  --color-olive: #556B2F;
+  --color-olive-light: #6B8E23;
+  --color-olive-dark: #3A4A1E;
 
-  font-synthesis: none;
-  text-rendering: optimizeLegibility;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-}
+  --color-sand: #F4A460;
+  --color-sand-light: #F5DEB3;
+  --color-sand-dark: #CD853F;
 
-a {
-  font-weight: 500;
-  color: #646cff;
-  text-decoration: inherit;
-}
-a:hover {
-  color: #535bf2;
-}
+  --color-sky: #87CEEB;
+  --color-sky-light: #B0E0E6;
+  --color-sky-dark: #4682B4;
 
-body {
-  margin: 0;
-  display: flex;
-  place-items: center;
-  min-width: 320px;
-  min-height: 100vh;
-}
+  --color-earth-50: #fcfbf9;
+  --color-earth-100: #f7f3ec;
+  --color-earth-200: #efe5d6;
+  --color-earth-300: #e0cbb0;
+  --color-earth-400: #d2b08a;
+  --color-earth-500: #c59668;
+  --color-earth-600: #b87d52;
+  --color-earth-700: #996344;
+  --color-earth-800: #7d523b;
+  --color-earth-900: #654434;
 
-h1 {
-  font-size: 3.2em;
-  line-height: 1.1;
+  --font-sans: 'Inter', sans-serif;
+
+  --radius-3xl: 1.5rem;
+
+  --shadow-soft: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
 }
 
-button {
-  border-radius: 8px;
-  border: 1px solid transparent;
-  padding: 0.6em 1.2em;
-  font-size: 1em;
-  font-weight: 500;
-  font-family: inherit;
-  background-color: #1a1a1a;
-  cursor: pointer;
-  transition: border-color 0.25s;
-}
-button:hover {
-  border-color: #646cff;
-}
-button:focus,
-button:focus-visible {
-  outline: 4px auto -webkit-focus-ring-color;
-}
-
-@media (prefers-color-scheme: light) {
-  :root {
-    color: #213547;
-    background-color: #ffffff;
+@layer base {
+  body {
+    @apply bg-earth-50 text-gray-800 antialiased;
   }
-  a:hover {
-    color: #747bff;
+}
+
+@layer components {
+  .btn-primary {
+    @apply bg-olive text-white px-4 py-2 rounded-xl font-medium transition-all hover:bg-olive-dark active:scale-95 shadow-soft;
   }
-  button {
-    background-color: #f9f9f9;
+
+  .card {
+    @apply bg-white rounded-3xl p-4 shadow-soft border border-earth-200;
   }
 }
